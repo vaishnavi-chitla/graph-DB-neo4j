@@ -1,0 +1,221 @@
+:root {
+    /* Base colors */
+    --bg-page: #FDFCF7;          /* Soft cream background */
+    --bg-card: #ffffff;          /* White card background */
+
+    --text-dark: #2C2C2C;        /* Dark charcoal text */
+    --text-muted: #6B6B6B;       /* Muted gray for secondary text */
+    --text-light: #FDFCF7;       /* Light text for dark backgrounds */
+
+    /* Accent colors */
+    --accent-main: #256D6D;      /* Deep teal for main accents */
+    --accent-alt: #A8D5BA;       /* Soft mint for highlights */
+    --accent-warn: #F2C057;      /* Warm amber for warnings */
+
+    --border-light: #E0E0E0;
+    --border-strong: #256D6D;
+}
+
+/* ---------- Base ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-page);
+    font-family: "Source Sans Pro", sans-serif;
+    color: var(--text-dark);
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+/* ---------- Main Container ---------- */
+
+.container {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 3rem 3.5rem;
+    background-color: var(--bg-card);
+    color: var(--text-dark);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- Headings ---------- */
+
+h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+    border-bottom: 4px solid var(--accent-main);
+    padding-bottom: 0.8rem;
+    font-family: "Merriweather", serif;
+    font-weight: 700;
+}
+
+h2 {
+    margin-top: 3rem;
+    margin-bottom: 1.2rem;
+    font-size: 2.2rem;
+    color: var(--text-dark);
+    position: relative;
+    font-family: "Merriweather", serif;
+    font-weight: 700;
+}
+
+h2::before {
+    content: "";
+    position: absolute;
+    left: -1.5rem;
+    top: 0.3rem;
+    width: 6px;
+    height: 1.6rem;
+    background: var(--accent-main);
+    border-radius: 3px;
+}
+
+h3 {
+    margin-top: 2rem;
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    font-family: "Merriweather", serif;
+    font-weight: 700;
+}
+
+/* ---------- Text ---------- */
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    font-family: "Source Sans Pro", sans-serif;
+}
+
+ul {
+    padding-left: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+li {
+    margin-bottom: 0.6rem;
+}
+
+/* ---------- Highlight Boxes ---------- */
+
+.highlight-box {
+    background: linear-gradient(135deg, #E8F3F0, #F0FBF8);  /* subtle mint gradient */
+    border-left: 6px solid var(--accent-main);
+    padding: 1.4rem 1.6rem;
+    margin: 2rem 0;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(37, 109, 109, 0.1);
+    font-weight: 500;
+}
+
+/* ---------- Info Boxes ---------- */
+
+.info-box {
+    background-color: #FFF8E1;             /* soft amber */
+    border-left: 6px solid var(--accent-warn);
+    padding: 1.2rem 1.5rem;
+    margin: 1.8rem 0;
+    border-radius: 10px;
+}
+
+/* ---------- Comparison Boxes ---------- */
+
+.comparison-box {
+    background-color: #F7F7F7;             /* light gray */
+    border: 2px solid #D0D0D0;
+    padding: 1.5rem 1.8rem;
+    margin: 2rem 0;
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.comparison-box:hover {
+    border-color: var(--accent-main);
+}
+
+/* ---------- Image ---------- */
+
+.landscape {
+    width: 100%;
+    height: auto;
+    margin: 2rem 0;
+    border-radius: 12px;
+    border: 3px solid var(--accent-main);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    background-color: #ffffff;
+    padding: 0.4rem;
+}
+
+/* ---------- Strong Emphasis ---------- */
+
+strong {
+    color: var(--accent-main);
+    font-weight: 600;
+}
+
+/* ---------- Cypher Code Blocks ---------- */
+
+pre {
+    background-color: #1C1F26;          /* dark slate for code */
+    color: #E8E8E8;                     /* light text */
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 20px 0;
+    font-family: "Fira Code", monospace;
+    border-left: 5px solid var(--accent-main);
+}
+
+code {
+    color: #E8E8E8;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.95em;
+}
+
+h4 {
+    margin-top: 24px;
+    margin-bottom: 8px;
+}
+/* ---------- Question Box (for real business questions) ---------- */
+.question-box {
+    background: #E6F4F2;       /* very soft mint */
+    border-left: 6px solid #4C7A75;  /* darker teal */
+    padding: 1.4rem 1.6rem;
+    margin: 2rem 0;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+/* ---------- Cypher Code Block (for queries in this section) ---------- */
+.query-code {
+    background-color: #2A2D36;         /* slightly lighter than previous code */
+    color: #E8E8E8;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    font-family: "Fira Code", monospace;
+    border-left: 4px solid #4C7A75;    /* matches question box accent */
+}
+
+/* ---------- Answer Box (for explanation of query) ---------- */
+.answer-box {
+    background-color: #EDF7F5;    /* soft mint tint */
+    border-left: 5px solid #A8D5BA;  /* lighter mint accent */
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}

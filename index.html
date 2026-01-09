@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Knowledge Graph Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        h1, h2, h3 {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p, ul, li {
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>What is a Knowledge Graph?</h1>
+
+    <div class="highlight-box">
+        <p>
+            A Knowledge Graph is a way of representing data where entities and their relationships are explicitly stored and connected in a graph structure.
+        </p>
+    </div>
+    <img id="trace-image" class="landscape" src="./Rewire_Retrieval-Augmented-Generation-Knowledge-Graph-Picture4-1.png" alt="" />
+
+    <p>Instead of rows and columns, we store:</p>
+
+    <ul>
+        <li><strong>Nodes</strong> → real-world entities</li>
+        <li><strong>Relationships</strong> → how those entities are connected</li>
+        <li><strong>Properties</strong> → attributes of nodes and relationships”</li>
+    </ul>
+
+    <h2>Why Knowledge Graphs Are Needed</h2>
+
+    <p>
+        Most datasets today are stored in relational tables, which are very good for storing data, but not very good for understanding connections.
+    </p>
+
+    <div class="info-box">
+        <p>Tables hide relationships</p>
+        <p>Relationships are: implied by foreign keys, recreated every time using joins</p>
+    </div>
+
+    <p>
+        Knowledge graphs make relationships meaningful and relationships are stored directly in the database, not reconstructed every time.
+    </p>
+
+    <ul>
+        <li>Easier relationship traversal</li>
+        <li>Natural representation of real-world concepts</li>
+        <li>Flexible schema</li>
+        <li>Better explainability</li>
+    </ul>
+
+    <p>
+        Knowledge graphs are needed when the value of data lies in how things are connected, not just in the values themselves.
+    </p>
+
+    <h2>Difference Between Relational Databases and Graph Databases</h2>
+
+    <div class="comparison-box">
+        <p>
+            Relational databases store data in tables with rows and columns.<br>
+            Relationships are represented using primary keys and foreign keys.
+        </p>
+
+        <p>
+            To find relationships, we use JOIN operations, which become complex and slow as the number of joins increases.
+        </p>
+    </div>
+
+    <div class="comparison-box">
+        <p>
+            Graph databases store data as nodes and relationships, and relationships are stored physically in the database.
+        </p>
+
+        <p>
+            In a graph database, relationships are not computed at query time — they are already stored.
+        </p>
+    </div>
+    <ul>
+        <li>In SQL databases, relationships are calculated.</li>
+        <li>Graph databases, relationships are stored</li>
+        <li>SQL databases store data efficiently.</li>
+        <li>Knowledge graphs store meaning and relationships efficiently.</li>
+    </ul>
+    <h2>What is Neo4j?</h2>
+
+    <div class="highlight-box">
+        <p>
+            Neo4j is a native graph database, meaning it stores and processes data exactly as a graph, not as tables underneath (Native graph storage and processing)
+        </p>
+    </div>
+
+    <p>
+        Neo4j uses a query language called Cypher, which is designed to look like the graph itself.
+    </p>
+
+    <h2>Choosing the Right Database for Your Dataset</h2>
+
+<p>
+Not all datasets require a graph database. The choice between a relational database and a graph database depends on how the data is used, not just how it is stored.
+</p>
+
+<h3>Use a Relational Database When</h3>
+
+<ul>
+    <li>The data is primarily tabular and well-structured.</li>
+    <li>Relationships are simple and rarely traversed.</li>
+    <li>Queries focus on aggregations such as sums, counts, averages, and reports.</li>
+    <li>The schema is stable and changes infrequently.</li>
+</ul>
+
+<div class="comparison-box">
+    <p><strong>Examples:</strong></p>
+    <ul>
+        <li>Sales reports by date or region</li>
+        <li>Payroll and accounting systems</li>
+        <li>Inventory stock levels</li>
+        <li>Transactional systems with limited joins</li>
+    </ul>
+</div>
+
+<h3>Use a Graph Database When</h3>
+
+<ul>
+    <li>The value of the data lies in how entities are connected.</li>
+    <li>Relationships are first-class and need to be queried frequently.</li>
+    <li>Queries involve multi-hop traversals across entities.</li>
+    <li>The schema is expected to evolve over time.</li>
+</ul>
+
+<div class="comparison-box">
+    <p><strong>Examples:</strong></p>
+    <ul>
+        <li>Customer → Order → Product → Supplier analysis</li>
+        <li>Fraud and anomaly detection across linked entities</li>
+        <li>Recommendation and similarity-based systems</li>
+        <li>Organizational and access-control hierarchies</li>
+    </ul>
+</div>
+
+<h3>Quick Decision Checklist</h3>
+
+<div class="highlight-box">
+    <ul>
+        <li>Do you frequently ask questions that span multiple tables or entities?</li>
+        <li>Do relationships change often or grow in number?</li>
+        <li>Are JOIN-heavy queries becoming complex or slow?</li>
+        <li>Do you need explainable paths showing how entities are connected?</li>
+    </ul>
+    <p>
+        If most answers are <strong>yes</strong>, a graph database is likely a better fit.
+    </p>
+</div>
+
+
+    <h2>SAMPLE DATASET</h2>
+    <h3>Problem statement:</h3>
+
+    <div class="highlight-box">
+        <p>The dataset represents a retail order management system containing interconnected information about customers, orders, products, categories, suppliers, employees, shippers, and geographic regions. These entities are inherently linked and collectively describe end-to-end retail, sales, and supply chain operations.</p>
+        <p>When stored in a traditional SQL-based relational database, analyzing this data becomes challenging because insights require multiple table joins, deep understanding of schemas, and complex queries. As relationships grow in number and depth, queries become harder to write, slower to execute, and less accessible to non-technical users.</p>
+        <p>This makes it difficult to explore relationship-centric questions across sales, operations, and supply chain data using SQL alone.</p>
+    </div>
+
+    <p>
+        The dataset represents a retail order management system involving customers, employees, products, suppliers, categories, orders, territories, regions, and shippers.
+    </p>
+
+    <p>The business needs to answer relationship-centric questions such as:</p>
+
+    <ul>
+        <li>Which employees manage customers across multiple territories?</li>
+        <li>How are suppliers connected to sales performance through products and orders?</li>
+        <li>Which categories drive revenue across regions and employees?</li>
+        <li>How do customers, products, and suppliers interact over time?</li>
+    </ul>
+
+    <h2>Why a Knowledge Graph for This Dataset?</h2>
+
+    <p>Relationship-heavy domain</p>
+
+    <p>This dataset has dense interconnections:</p>
+
+    <ul>
+        <li>Customers place many orders</li>
+        <li>Orders contain many products</li>
+        <li>Products belong to categories and suppliers</li>
+        <li>Employees manage orders and territories</li>
+        <li>Territories belong to regions</li>
+    </ul>
+
+    <div class="info-box">
+        <p>In Neo4j, these are natural path traversals.</p>
+    </div>
+    <h2>Setting Up Neo4j Desktop and Creating a Graph Database</h2>
+
+<h3>1. Download and Install Neo4j Desktop</h3>
+
+<ul>
+    <li>Go to the official Neo4j website.</li>
+    <li>Navigate to the Neo4j Desktop section.</li>
+    <li>Download the installer suitable for your operating system (Windows, macOS, or Linux).</li>
+    <li>Run the installer and complete the installation process.</li>
+</ul>
+
+<div class="info-box">
+    <p>
+        Neo4j Desktop is a local management tool that allows you to visually create, manage, and monitor Neo4j database instances on your machine.
+    </p>
+</div>
+
+<h3>2. Create a Neo4j Account and Sign In</h3>
+
+<ul>
+    <li>Open Neo4j Desktop after installation.</li>
+    <li>Click on <strong>Sign In</strong>.</li>
+    <li>Create a Neo4j account using your email address, or sign in using Google or GitHub.</li>
+    <li>Log in to Neo4j Desktop.</li>
+</ul>
+
+<div class="highlight-box">
+    <p>
+        Make sure to save your Neo4j account password securely, as it will be required for future access.
+    </p>
+</div>
+
+<h3>3. Create a Neo4j Database Instance</h3>
+
+<ul>
+    <li>Click on <strong>Create Instance</strong> in Neo4j Desktop.</li>
+    <li>Set a database name.</li>
+    <li>Enter your database password.</li>
+    <li>Click <strong>Create</strong>.</li>
+    <li>Start the instance once it is created.</li>
+</ul>
+<img id="trace-image" class="landscape" src="./create_instance.png" alt="" />
+<img id="trace-image" class="landscape" src="./created_instance.png" alt="" />
+<p>
+    This process creates a local Neo4j database instance running on your machine.
+</p>
+
+<h3>4. Navigate to the Query Tool</h3>
+<img id="trace-image" class="landscape" src="./querytab.png" alt="" />
+<ul>
+    <li>Connect to the Neo4j instance you created.</li>
+    <li>Once the instance is running, open the query tool.</li>
+    <li>You can now load your CSV files into the database.</li>
+    <li>Cypher queries are written and executed using this query interface.</li>
+</ul>
+<img id="trace-image" class="landscape" src="./connected_query.png" alt="" />
+<h3>5. Load CSV Files Using Cypher</h3>
+
+<p>
+Once the Query Tool is open, CSV files placed in the Neo4j import directory
+can be loaded into the graph using Cypher commands. Each CSV is processed individually
+to create nodes and relationships.
+</p>
+
+<div class="highlight-box">
+    <p>
+        <strong>Purpose:</strong> Transform relational CSV data into a connected graph structure
+        by explicitly creating nodes and relationships.
+    </p>
+</div>
+
+<h4>Example: Load Categories</h4>
+
+<div class="code-box">
+<pre><code>
+LOAD CSV WITH HEADERS FROM 'file:///categories.csv' AS row
+MERGE (c:Category {categoryID: toInteger(row.categoryID)})
+SET c.name = row.categoryName,
+    c.description = row.description;
+</code></pre>
+</div>
+
+<h4>Example: Load Customers</h4>
+
+<div class="code-box">
+<pre><code>
+LOAD CSV WITH HEADERS FROM 'file:///customers.csv' AS row
+MERGE (c:Customer {customerID: row.customerID})
+SET c.companyName = row.companyName,
+    c.city = row.city,
+    c.country = row.country;
+</code></pre>
+</div>
+
+<p>
+This same pattern is repeated for each CSV file to progressively build the knowledge graph.
+</p>
+<h2>Verifying and Exploring the Knowledge Graph</h2>
+
+<p>
+After loading the CSV files and creating nodes and relationships, the next step is to
+verify that the knowledge graph has been built correctly and to understand how entities
+are connected. The following Cypher queries help visualize the graph structure and
+confirm data integrity.
+</p>
+
+<h3>Visualize a Sample of the Graph</h3>
+
+<div class="code-box">
+<pre><code>
+MATCH (n)
+RETURN n
+LIMIT 25;
+</code></pre>
+</div>
+
+<p>
+This query renders a mixed view of nodes and relationships, providing a quick visual
+overview of the graph.
+</p>
+
+<h3>Explore Core Entity Relationships</h3>
+
+<div class="code-box">
+<pre><code>
+MATCH (c:Customer)-[r]-(o:Order)
+RETURN c, r, o
+LIMIT 20;
+</code></pre>
+</div>
+
+<p>
+This confirms that customers are correctly connected to their orders.
+</p>
+
+<p>
+With the graph structure verified and visualized, the knowledge graph is now ready
+to answer real business questions using Cypher queries.
+</p>
+<h3>Question 1: Which employees manage customers across multiple territories?</h3>
+
+<div class="highlight-box">
+    <p><strong>Cypher Query:</strong></p>
+    <pre><code>
+MATCH (e:Employee)-[:EMPLOYEE_HAS_TERRITORY]->(t:Territory)
+WITH e, COUNT(t) AS territoryCount
+WHERE territoryCount > 1
+RETURN e.employeeID AS employeeID, 
+       e.firstName AS firstName, 
+       e.lastName AS lastName, 
+       e.title AS title, 
+       e.city AS city, 
+       e.country AS country, 
+       territoryCount AS territoriesManaged
+    </code></pre>
+</div>
+
+<div class="info-box">
+    <p><strong>Explanation:</strong> This query identifies employees who manage more than one territory, helping understand multi-territory responsibilities and workload distribution.</p>
+</div>
+
+<h3>Question 2: Which categories drive revenue across regions and employees?</h3>
+
+<div class="highlight-box">
+    <p><strong>Cypher Query:</strong></p>
+    <pre><code>
+MATCH (c:Category)<-[:BELONGS_TO]-(p:Product)<-[:ORDER_CONTAINS]-(o:Order)-[:PLACED_BY]->(e:Employee)-[:EMPLOYEE_HAS_TERRITORY]->(t:Territory)-[:ASSIGNED_TO]->(r:Region)
+RETURN c.categoryName, 
+       r.regionDescription, 
+       SUM(o.freight) AS totalRevenue
+ORDER BY totalRevenue DESC;
+    </code></pre>
+</div>
+
+<div class="info-box">
+    <p><strong>Explanation:</strong> This query calculates total revenue by category across different regions and the employees handling those orders, highlighting top-performing categories and their geographical impact.</p>
+</div>
+
+</div>
+
+</body>
+</html>
